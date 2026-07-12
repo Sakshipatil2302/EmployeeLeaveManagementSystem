@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Employee{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-success text-white">
+
+                    <h3 class="mb-0">
+
+                        <i class="fa-solid fa-user-pen"></i>
+
+                        Update Employee
+
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Employee ID
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="employee_id"
+                                class="form-control"
+                                value="{{ employee.employee_id }}"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Employee Name
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="name"
+                                class="form-control"
+                                value="{{ employee.name }}"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Email
+
+                            </label>
+
+                            <input
+                                type="email"
+                                name="email"
+                                class="form-control"
+                                value="{{ employee.email }}"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Department
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="department"
+                                class="form-control"
+                                value="{{ employee.department }}"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Mobile Number
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="mobile"
+                                class="form-control"
+                                value="{{ employee.mobile }}"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Date of Joining
+
+                            </label>
+
+                            <input
+                                type="date"
+                                name="date_of_joining"
+                                class="form-control"
+                                value="{{ employee.date_of_joining|date:'Y-m-d' }}"
+                                required>
+
+                        </div>
+
+                        <div class="d-grid gap-2">
+
+                            <button
+                                type="submit"
+                                class="btn btn-success">
+
+                                <i class="fa-solid fa-floppy-disk"></i>
+
+                                Update Employee
+
+                            </button>
+
+                            <a
+                                href="{% url 'employee_list' %}"
+                                class="btn btn-secondary">
+
+                                <i class="fa-solid fa-arrow-left"></i>
+
+                                Back to Employee List
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

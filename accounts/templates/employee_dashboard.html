@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block title %}Employee Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="mb-4">
+
+        <i class="fa-solid fa-user"></i>
+
+        Welcome {{ employee.name }}
+
+    </h2>
+
+    <div class="row">
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card bg-primary text-white">
+
+                <div class="card-body">
+
+                    <h5>Total Leaves</h5>
+
+                    <h2>{{ total_leave }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card bg-warning text-dark">
+
+                <div class="card-body">
+
+                    <h5>Pending</h5>
+
+                    <h2>{{ pending }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card bg-success text-white">
+
+                <div class="card-body">
+
+                    <h5>Approved</h5>
+
+                    <h2>{{ approved }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card bg-danger text-white">
+
+                <div class="card-body">
+
+                    <h5>Rejected</h5>
+
+                    <h2>{{ rejected }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+
+        <div class="col-md-4 mb-3">
+
+            <a href="{% url 'apply_leave' %}" class="btn btn-primary w-100">
+
+                <i class="fa-solid fa-calendar-plus"></i>
+
+                Apply Leave
+
+            </a>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <a href="{% url 'leave_list' %}" class="btn btn-success w-100">
+
+                <i class="fa-solid fa-list"></i>
+
+                My Leave History
+
+            </a>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <a href="{% url 'logout' %}" class="btn btn-danger w-100">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="card mt-4">
+
+        <div class="card-header">
+
+            <h5>Employee Information</h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th>Employee ID</th>
+                    <td>{{ employee.employee_id }}</td>
+                </tr>
+
+                <tr>
+                    <th>Name</th>
+                    <td>{{ employee.name }}</td>
+                </tr>
+
+                <tr>
+                    <th>Email</th>
+                    <td>{{ employee.email }}</td>
+                </tr>
+
+                <tr>
+                    <th>Department</th>
+                    <td>{{ employee.department }}</td>
+                </tr>
+
+                <tr>
+                    <th>Mobile</th>
+                    <td>{{ employee.mobile }}</td>
+                </tr>
+
+                <tr>
+                    <th>Date of Joining</th>
+                    <td>{{ employee.date_of_joining }}</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

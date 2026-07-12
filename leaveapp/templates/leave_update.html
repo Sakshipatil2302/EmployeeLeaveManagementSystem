@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Leave{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-success text-white">
+
+                    <h3 class="mb-0">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        Update Leave
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Leave Type
+                            </label>
+
+                            <select
+                                name="leave_type"
+                                class="form-select"
+                                required>
+
+                                <option value="Casual"
+                                    {% if leave.leave_type == "Casual" %}selected{% endif %}>
+                                    Casual
+                                </option>
+
+                                <option value="Sick"
+                                    {% if leave.leave_type == "Sick" %}selected{% endif %}>
+                                    Sick
+                                </option>
+
+                                <option value="Earned"
+                                    {% if leave.leave_type == "Earned" %}selected{% endif %}>
+                                    Earned
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        From Date
+                                    </label>
+
+                                    <input
+                                        type="date"
+                                        name="from_date"
+                                        class="form-control"
+                                        value="{{ leave.from_date|date:'Y-m-d' }}"
+                                        required>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        To Date
+                                    </label>
+
+                                    <input
+                                        type="date"
+                                        name="to_date"
+                                        class="form-control"
+                                        value="{{ leave.to_date|date:'Y-m-d' }}"
+                                        required>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Reason
+                            </label>
+
+                            <textarea
+                                name="reason"
+                                rows="5"
+                                class="form-control"
+                                required>{{ leave.reason }}</textarea>
+
+                        </div>
+
+                        <div class="d-grid gap-2">
+
+                            <button
+                                type="submit"
+                                class="btn btn-success">
+
+                                <i class="fa-solid fa-floppy-disk"></i>
+
+                                Update Leave
+
+                            </button>
+
+                            <a
+                                href="{% url 'leave_list' %}"
+                                class="btn btn-secondary">
+
+                                <i class="fa-solid fa-arrow-left"></i>
+
+                                Back
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

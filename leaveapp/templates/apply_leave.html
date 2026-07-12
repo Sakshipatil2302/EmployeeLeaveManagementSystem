@@ -1,0 +1,98 @@
+{% extends 'base.html' %} {% block title %}Apply Leave{% endblock %} {% block
+content %}
+
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">
+            <i class="fa-solid fa-calendar-plus"></i>
+            Apply Leave
+          </h3>
+        </div>
+
+        <div class="card-body">
+          {% if error %}
+
+          <div class="alert alert-danger">{{ error }}</div>
+
+          {% endif %}
+          <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label class="form-label"> Leave Type </label>
+
+              <select name="leave_type" class="form-select" required>
+                <option value="">Select Leave Type</option>
+
+                <option value="Casual">Casual</option>
+
+                <option value="Sick">Sick</option>
+
+                <option value="Earned">Earned</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label"> From Date </label>
+
+                  <input
+                    type="date"
+                    name="from_date"
+                    class="form-control"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label"> To Date </label>
+
+                  <input
+                    type="date"
+                    name="to_date"
+                    class="form-control"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label"> Reason </label>
+
+              <textarea
+                name="reason"
+                rows="5"
+                class="form-control"
+                placeholder="Enter reason for leave..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Apply Leave
+              </button>
+
+              <a href="{% url 'leave_list' %}" class="btn btn-secondary">
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

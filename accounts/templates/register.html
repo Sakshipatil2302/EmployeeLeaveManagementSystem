@@ -1,0 +1,227 @@
+{% extends 'base.html' %}
+
+{% block title %}Employee Registration{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h3 class="mb-0">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        Employee Registration
+
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    {% if error %}
+
+                        <div class="alert alert-danger">
+
+                            {{ error }}
+
+                        </div>
+
+                    {% endif %}
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Full Name
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="name"
+                                class="form-control"
+                                placeholder="Enter Full Name"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Username
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="username"
+                                class="form-control"
+                                placeholder="Enter Username"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Email
+
+                            </label>
+
+                            <input
+                                type="email"
+                                name="email"
+                                class="form-control"
+                                placeholder="Enter Email"
+                                required>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+
+                                        Password
+
+                                    </label>
+
+                                    <input
+                                        type="password"
+                                        name="password"
+                                        class="form-control"
+                                        placeholder="Enter Password"
+                                        required>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+
+                                        Confirm Password
+
+                                    </label>
+
+                                    <input
+                                        type="password"
+                                        name="confirm_password"
+                                        class="form-control"
+                                        placeholder="Confirm Password"
+                                        required>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Department
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="department"
+                                class="form-control"
+                                placeholder="Enter Department"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Mobile Number
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="mobile"
+                                class="form-control"
+                                placeholder="Enter Mobile Number"
+                                maxlength="10"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Date of Joining
+
+                            </label>
+
+                            <input
+                                type="date"
+                                name="date_of_joining"
+                                class="form-control"
+                                required>
+
+                        </div>
+
+                        <div class="d-grid gap-2">
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary">
+
+                                <i class="fa-solid fa-user-check"></i>
+
+                                Register
+
+                            </button>
+
+                            <a
+                                href="{% url 'login' %}"
+                                class="btn btn-outline-secondary">
+
+                                <i class="fa-solid fa-right-to-bracket"></i>
+
+                                Already have an account? Login
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
